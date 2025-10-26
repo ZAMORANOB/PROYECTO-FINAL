@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Formulario de Diseño Web</title>
+  <style>
+    html {
+      box-sizing: border-box;
+    }
+    *, *::before, *::after {
+      box-sizing: inherit;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #111;
+      background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20250512/pngtree-blue-gradient-soft-background-vector-image_17280771.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: inherit;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(1.3);
+      opacity: 0.9;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 20px;
+      background-color: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      position: relative;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #003366;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+      color: #003366;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .question {
+      background-color: #f0f9ff;
+      padding: 15px;
+      border: 1px solid #aad;
+      border-radius: 10px;
+    }
+
+    .question p {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-left: 20px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #4da8da, #005f99);
+      color: white;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #76c7c0, #3388aa);
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #555;
+    }
+    /* --- BOTÓN VOLVER AL INICIO --- */
+    .buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .buttons a {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #4da8da, #005f99);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .buttons a:hover {
+      background: linear-gradient(135deg, #76c7c0, #3388aa);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Formulario de Diseño Web</h1>
+    <p>Por favor, completa el siguiente formulario con tus datos y responde las preguntas sobre la materia.</p>
+
+    <form>
+      <!-- Datos personales -->
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required />
+      </div>
+
+      <div class="form-group">
+        <label for="apellido">Apellido:</label>
+        <input type="text" id="apellido" name="apellido" required />
+      </div>
+
+      <div class="form-group">
+        <label for="edad">Edad:</label>
+        <input type="number" id="edad" name="edad" min="10" max="100" required />
+      </div>
+
+      <div class="form-group">
+        <label for="rol">Rol:</label>
+        <select id="rol" name="rol" required>
+          <option value="">-- Selecciona --</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="docente">Docente</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="estado-civil">Estado civil:</label>
+        <select id="estado-civil" name="estado-civil" required>
+          <option value="">-- Selecciona --</option>
+          <option value="soltero">Soltero(a)</option>
+          <option value="casado">Casado(a)</option>
+          <option value="viudo">Viudo(a)</option>
+        </select>
+      </div>
+
+      <!-- Preguntas -->
+      <div class="question">
+        <p>1. ¿Qué significa HTML?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a" required /> Lenguaje de hojas de estilo</label>
+          <label><input type="radio" name="q1" value="b" /> Lenguaje de marcado de hipertexto</label>
+          <label><input type="radio" name="q1" value="c" /> Programa de edición web</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>2. ¿Cuáles son etiquetas válidas en HTML?</p>
+        <div class="options">
+          <label><input type="checkbox" name="q2[]" value="a" /> &lt;div&gt;</label>
+          <label><input type="checkbox" name="q2[]" value="b" /> &lt;span&gt;</label>
+          <label><input type="checkbox" name="q2[]" value="c" /> &lt;box&gt;</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>3. ¿Qué propiedad de CSS se usa para cambiar el color del texto?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a" required /> background-color</label>
+          <label><input type="radio" name="q3" value="b" /> text-style</label>
+          <label><input type="radio" name="q3" value="c" /> color</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>4. ¿Cuáles de los siguientes lenguajes se usan en desarrollo web frontend?</p>
+        <div class="options">
+          <label><input type="checkbox" name="q4[]" value="a" /> HTML</label>
+          <label><input type="checkbox" name="q4[]" value="b" /> CSS</label>
+          <label><input type="checkbox" name="q4[]" value="c" /> Python</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>5. ¿Qué hace JavaScript en una página web?</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a" required /> Mejora la estructura</label>
+          <label><input type="radio" name="q5" value="b" /> Agrega interactividad</label>
+          <label><input type="radio" name="q5" value="c" /> Cambia el servidor</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>6. ¿Qué herramientas usas para depurar código HTML/CSS?</p>
+        <div class="options">
+          <label><input type="checkbox" name="q6[]" value="a" /> Consola del navegador</label>
+          <label><input type="checkbox" name="q6[]" value="b" /> Editor de texto</label>
+          <label><input type="checkbox" name="q6[]" value="c" /> Photoshop</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>7. ¿Qué significa "responsive design"?</p>
+        <div class="options">
+          <label><input type="radio" name="q7" value="a" required /> Diseño adaptable a diferentes dispositivos</label>
+          <label><input type="radio" name="q7" value="b" /> Código repetido</label>
+          <label><input type="radio" name="q7" value="c" /> Navegación sin internet</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>8. ¿Qué elementos se usan comúnmente en la cabecera de un HTML?</p>
+        <div class="options">
+          <label><input type="checkbox" name="q8[]" value="a" /> &lt;title&gt;</label>
+          <label><input type="checkbox" name="q8[]" value="b" /> &lt;meta&gt;</label>
+          <label><input type="checkbox" name="q8[]" value="c" /> &lt;footer&gt;</label>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Enviar Formulario</button>
+    </form>
+
+    <div class="footer">
+      <p>2025 Formulario de Diseño Web – Ingeniería en Sistemas</p>
+    </div>
+
+    <!-- BOTÓN DE VOLVER AL INICIO -->
+    <div class="buttons">
+      <a href="index.html">Volver al inicio</a>
+    </div>
+  </div>
+
+</body>
+</html>
